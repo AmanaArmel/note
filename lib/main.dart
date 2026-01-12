@@ -6,6 +6,7 @@ import 'package:note/features/tasks/ux/managers/tasks_provider.dart';
 import 'package:note/features/calendar/ux/managers/calendar_provider.dart';
 import 'package:note/features/settings/ux/managers/settings_provider.dart';
 import 'package:note/features/add_note/ux/managers/add_note_provider.dart';
+import 'package:note/features/add_note/ux/managers/add_event_provider.dart';
 import 'package:note/features/archive/ux/managers/archive_provider.dart';
 
 void main() async {
@@ -30,6 +31,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => CalendarProvider()),
         ChangeNotifierProvider(create: (_) => SettingsProvider()),
         ChangeNotifierProvider(create: (_) => AddNoteProvider()),
+        ChangeNotifierProvider(create: (_) => AddEventProvider()),
         ChangeNotifierProvider(create: (_) => ArchiveProvider()),
       ],
       child: Consumer<SettingsProvider>(

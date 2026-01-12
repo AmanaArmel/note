@@ -7,6 +7,8 @@ import 'package:note/features/add_note/ux/pages/add_note_page.dart';
 import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.dart';
 import 'package:note/features/archive/ux/pages/archive_page.dart';
 
+import '../../../add_note/ux/pages/add_event_page.dart';
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -75,7 +77,9 @@ class _HomePageState extends State<HomePage> {
         shape: const CircleBorder(),
         onPressed: () async {
           await Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const AddNotePage()),
+              _currentIndex==1
+                  ?MaterialPageRoute(builder: (_) => const AddEventPage())
+                  :MaterialPageRoute(builder: (_) => const AddNotePage()),
           );
         },
         child: const Icon(Icons.add),

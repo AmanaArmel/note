@@ -12,7 +12,7 @@ class ArchivePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<TasksProvider>(
       builder: (context, tasks, _) {
-        final list = tasks.archivedTasks;
+        final list = tasks.archivedTasks.where((t) => t.dueDate == null).toList();
         if (list.isEmpty) {
           return const Center(child: Text('No archived tasks'));
         }
@@ -50,5 +50,3 @@ String _monthName(DateTime d) {
   const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   return names[d.month - 1];
 }
-
-

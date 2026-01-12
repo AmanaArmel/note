@@ -30,13 +30,14 @@ class TaskEntity extends HiveObject {
   DateTime createdAt;
   @HiveField(3)
   TaskStatus status;
+  @HiveField(4)
+  DateTime? dueDate;
 
   TaskEntity({
     required this.title,
     required this.items,
+    this.dueDate,
     DateTime? createdAt,
     this.status = TaskStatus.active,
   }) : createdAt = createdAt ?? DateTime.now();
 }
-
-

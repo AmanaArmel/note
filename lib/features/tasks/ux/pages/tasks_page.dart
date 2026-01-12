@@ -12,7 +12,7 @@ class TasksPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<TasksProvider>(
       builder: (context, tasks, _) {
-        final list = tasks.activeTasks;
+        final list = tasks.activeTasks.where((t) => t.dueDate == null).toList();
         if (list.isEmpty) {
           return const Center(child: Text('No active tasks'));
         }
@@ -55,5 +55,3 @@ String _monthName(DateTime d) {
   ];
   return names[d.month - 1];
 }
-
-
